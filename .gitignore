@@ -1,0 +1,6 @@
+# Repo E is mostly docs. Ignore editor/temp files.
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+.vscode/
