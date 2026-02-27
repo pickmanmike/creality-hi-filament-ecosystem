@@ -8,7 +8,7 @@ This ecosystem is already “useful in the real world” — the remaining roadm
 - Filament-Sync-Service keeps the printer’s material DB persistent across reboots
 - K2-RFID fork:
   - writes tags Creality can read
-  - writes `reserve = spool.id` so spool identity is stable
+  - writes `serialNum = spool.id` so spool identity is stable
   - (optionally) creates spools in Spoolman and handles “master + color variant” filament models
 - Spoolman Tools:
   - import Creality materials into Spoolman (MASTER strategy)
@@ -37,7 +37,7 @@ This ecosystem is already “useful in the real world” — the remaining roadm
      - optionally installs Filament-Sync + service
 
 5. **Better recovery tooling**
-   - If a tag is re-written or reserve is lost, allow matching by saved tag UID(s) stored in Spoolman comments/extra fields.
+   - If a tag is re-written or serialNum is lost, allow matching by saved tag UID(s) stored in Spoolman extra fields.
 
 ## “Would be wild” ideas
 

@@ -42,7 +42,7 @@ update spool location + remaining weight"| SM
   RFID -->|"REST API
 create spool + (optional) filament"| SM
   RFID -->|"writes tags
-reserve = spool.id"| CFS
+serialNum = spool.id"| CFS
 ```
 
 ## Responsibilities (division of labor)
@@ -75,7 +75,8 @@ reserve = spool.id"| CFS
      - Imports Creality materials as **MASTER** filaments (color-agnostic templates).
   2. “CFS slot → Spoolman location” syncing:
      - Reads `material_box_info.json`
-     - Uses the tag’s `reserve` field (spool.id) to update Spoolman spool **location**
+     - Uses the tag’s `serialNum` field (spool.id) to update Spoolman spool **location**
+     - Still parses legacy `reserve` for older tags
      - Optionally also syncs Spoolman **`remaining_weight`** based on the slot’s `remainLen` percent (usage tracking)
 
 
@@ -86,7 +87,7 @@ Creality’s CFS state file (`material_box_info.json`) exposes a per-slot `remai
 When the CFS↔Spoolman bridge runs with *remaining weight sync* enabled, it:
 
 1. Reads `remainLen` for the slot
-2. Resolves the spool identity via `reserve → spool.id`
+2. Resolves the spool identity via `serialNum → spool.id` (legacy `reserve` if present)
 3. Computes `remaining_weight` using a baseline “full spool” weight:
    - Prefer **`spool.initial_weight`** (spool-level override)
    - Fall back to **`filament.weight`** (filament-level default)
@@ -99,14 +100,15 @@ If no usable baseline weight is present, the script leaves `remaining_weight` un
 
 - Treat as **physical-world bridge**:
   - Creates a spool in Spoolman
-  - Writes `reserve = spool.id` to the tag so the printer later exposes that identity
-  - Optionally writes tag UID(s) back into the Spoolman spool comment for recovery
+  - Writes `serialNum = spool.id` to the tag so the printer later exposes that identity
+  - Writes tag UID(s) into Spoolman `spool.extra` for recovery
 
 ## Core contract
 
 This ecosystem works because *one value* is stable across all systems:
 
-- **RFID tag `reserve` field** = **Spoolman `spool.id`** (decimal, 6 digits)
+- **RFID tag `serialNum` field** = **Spoolman `spool.id`** (decimal, 6 digits)
+- Legacy `reserve` remains parseable but should default to `000000` on new tags
 
 Everything else can evolve without breaking identity.
 

@@ -62,6 +62,6 @@ Update one piece at a time and sanity check:
 - **Spoolman**: update using your install method (Docker pull + `docker compose up -d` if using compose)
 - **Repo A (Filament-Sync)**: validate profile build + upload
 - **Repo B (Service)**: validate staging → live copy behavior after reboot
-- **Repo C (K2-RFID)**: validate tag write + reserve behavior
+- **Repo C (K2-RFID)**: validate tag write + serialNum behavior
 - **Repo D (Spoolman Tools)**: validate slot parsing + Spoolman PATCH calls (location + remaining)
 

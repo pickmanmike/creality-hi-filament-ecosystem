@@ -11,7 +11,7 @@ but here are combinations we’ve validated recently.
 | Creality Hi firmware | “Stock” + SSH enabled | The ecosystem assumes you can SSH to read `material_box_info.json` and to upload filament DB files. |
 | Filament-Sync (fork) | Repo A `main` | Includes Creality Hi upload quirks workaround (Dropbear-friendly SCP streaming). |
 | Filament-Sync-Service (fork) | Repo B `main` | Keeps the material DB persistent across reboots. |
-| RFID for CFS / K2-RFID (fork) | Repo C `main` | Writes `reserve = spool.id` and integrates with Spoolman. |
+| RFID for CFS / K2-RFID (fork) | Repo C `main` | Writes `serialNum = spool.id` and integrates with Spoolman. |
 | Spoolman | v0.23.1+ | Spoolman evolves quickly; if you hit UI regressions, pin to an earlier tag and upgrade later. |
 | Creality Hi Spoolman Tools | Repo D `main` (Feb 2026+) | Includes CFS slot → Spoolman sync and **optional remaining_weight sync** (usage tracking). |
 
