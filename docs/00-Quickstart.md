@@ -19,6 +19,7 @@ See: https://github.com/Donkie/Spoolman/wiki/Installation
 Validate:
 - Web UI reachable (default: http://<server>:7912)
 - You can create a vendor, filament, and spool manually
+- In Spoolman UI, enable **Settings → Spools → Extra Fields** (required for Identity v2 metadata)
 
 ## 2) Install Filament-Sync-Service (printer)
 
@@ -49,10 +50,10 @@ Validate:
 
 Use K2-RFID to:
 - create a spool in Spoolman
-- write the tag with `reserve = spool.id` (6-digit)
+- write the tag with `serialNum = spool.id` (6-digit, decimal)
 
 Validate:
-- On the printer, `material_box_info.json` contains the expected reserve string
+- On the printer, `material_box_info.json` contains the expected serialNum string
 
 ## 6) Enable CFS → Spoolman syncing (location + usage) (Repo D)
 

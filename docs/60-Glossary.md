@@ -4,4 +4,5 @@
 - **Spoolman**: self-hosted spool tracking web service
 - **MASTER filament**: a color-agnostic filament template representing a Creality profile
 - **Variant filament**: a per-color filament record (created by RFID tooling) derived from a MASTER
-- **reserve**: a field in the Creality RFID tag format repurposed to carry Spoolman `spool.id`
+- **serialNum**: the Creality RFID tag field carrying Spoolman `spool.id` (Identity v2)
+- **reserve**: legacy Creality RFID field formerly used for `spool.id` (should be `000000` on new tags)

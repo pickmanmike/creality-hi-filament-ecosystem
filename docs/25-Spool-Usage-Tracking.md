@@ -12,18 +12,20 @@ Creality writes a CFS state file on the printer:
 
 For each loaded slot we care about:
 
-- `reserve` — a 6-character “free” field that we repurpose as a stable spool identity
+- `serialNum` — Identity v2 (D6 decimal) used as the stable spool identity
+- `reserve` — legacy identity (should be `000000` on new tags)
 - `remainLen` — a remaining indicator (observed as **0–100%**)
 
 ## The identity contract (required)
 
 We treat this as non-negotiable:
 
-- **RFID tag `reserve`** == **Spoolman `spool.id`** (typically **decimal**, zero-padded to 6 chars, e.g. `000123`)
+- **RFID tag `serialNum`** == **Spoolman `spool.id`** (decimal, zero-padded to 6 chars, e.g. `000123`)
+- Legacy `reserve` values are still parsed for older tags
 
 That gives us a stable mapping:
 
-`slot → reserve → spool.id → Spoolman spool record`
+`slot → serialNum → spool.id → Spoolman spool record`
 
 ## How remaining weight is computed
 
@@ -61,7 +63,7 @@ If no usable baseline weight is available, the script leaves the spool untouched
 
 - This is **percent-based**, not “exact grams used per print”.
 - If Creality’s `remainLen` steps in big chunks, Spoolman remaining will also jump in steps.
-- If a tag is re-written with a new reserve, Spoolman will treat it as a different spool identity (which is usually what you want).
+- If a tag is re-written with a new serialNum, Spoolman will treat it as a different spool identity (which is usually what you want).
 
 ## Future upgrades
 

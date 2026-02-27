@@ -20,7 +20,7 @@ Check in order:
 
 Check:
 
-- The tag in the slot has the expected `reserve` value (matches a Spoolman `spool.id`)
+- The tag in the slot has the expected `serialNum` value (matches a Spoolman `spool.id`)
 - `material_box_info.json` updates when you swap slots
 - Your script can SSH to the printer **non-interactively** (scheduled tasks can’t answer prompts)
 - Spoolman API auth is correct (if enabled)
@@ -51,9 +51,9 @@ If Spoolman **location** updates but **remaining_weight** does not:
    - “Computed remaining_weight …”
    - “Skipping remaining_weight … no usable base weight found …”
 
-## “Reserve” not present / not matching
+## “serialNum” not present / not matching
 
 - Verify you are writing tags with the patched K2-RFID fork (Repo C).
-- Confirm your reserve encoding strategy (decimal padded vs hex) matches the bridge config (`reserveMode`).
-- Ensure you’re writing the 6-character reserve field (e.g. `000123`), not a longer “reserve6” variant.
+- Confirm your serialNum encoding strategy is D6 decimal (e.g. `000123`).
+- Legacy reserve encoding (decimal vs hex) only matters for old tags and the bridge config (`reserveMode`).
 

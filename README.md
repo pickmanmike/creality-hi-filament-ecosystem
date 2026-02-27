@@ -13,7 +13,7 @@ This is the **umbrella/meta repo** for a working “filament ecosystem” that t
 This ecosystem now covers **spool usage tracking in Spoolman** as well as profile + spool + RFID syncing:
 
 - Profile sync: Creality Print → Filament-Sync → Creality Hi printer DB
-- Tag programming: RFID for CFS writes Creality-compatible tags, including a stable spool identity (`reserve` ↔ Spoolman `spool.id`)
+- Tag programming: RFID for CFS writes Creality-compatible tags, including a stable spool identity (`serialNum` ↔ Spoolman `spool.id`)
 - Spool inventory: Spoolman holds filaments + spools (created manually *or* auto-created by RFID for CFS)
 - **CFS slot sync**: a bridge script reads `material_box_info.json` and keeps Spoolman spool **location** updated
 - **Usage tracking**: that same bridge can also sync Spoolman `remaining_weight` from the printer-reported `remainLen` percent (typically scheduled every ~5 minutes)
@@ -49,14 +49,22 @@ This repo (E) is documentation + orchestration. The actual components live in:
 
 The ecosystem relies on a single stable identifier that all sides can see:
 
-- Creality RFID tag **`reserve` field** stores:  
-  `reserve = Spoolman spool.id` (decimal, zero‑padded to 6 digits, e.g. `000123`)
+- **Identity v2**: Creality RFID tag **`serialNum`** stores:  
+  `serialNum = Spoolman spool.id` (decimal, zero‑padded to 6 digits, e.g. `000123`)
+- **Legacy**: `reserve` should default to `000000`, but is still parsed for old tags.
 
 This value is visible on the printer at:
 
 - `/mnt/UDISK/creality/userdata/box/material_box_info.json`
 
 Repo C + Repo D assume this contract.
+
+## Identity v2 migration
+
+- Legacy Creality metadata in Spoolman comments should be migrated into `spool.extra`.
+- Use the migration tool in Repo D: `tools/migrate-creality-comment-to-extra.ps1` (DryRun by default).
+- Spoolman UI: enable **Settings → Spools → Extra Fields** so extra fields are visible/editable.
+- Details: `docs/12-Identity-v2.md`
 
 ## Quickstart (new system)
 
@@ -67,7 +75,7 @@ See also: `docs/25-Spool-Usage-Tracking.md` for how remaining/usage syncing work
 2. Deploy **Filament-Sync-Service** to the printer.
 3. Install **Filament-Sync** on the Windows PC and confirm you can sync profiles to the printer.
 4. Run the **Creality → Spoolman (masters)** importer (Repo D) so Spoolman contains a catalog of Creality profiles.
-5. Use **K2-RFID** (Repo C) to create Spoolman spools and write tags (reserve = spool.id).
+5. Use **K2-RFID** (Repo C) to create Spoolman spools and write tags (serialNum = spool.id).
 6. Turn on the **CFS slot → Spoolman** sync (Repo D) so slot changes update spool “location” in Spoolman.
 
 Full steps: see `docs/20-Install-Windows-PC.md` + `docs/21-Install-Printer.md`.
